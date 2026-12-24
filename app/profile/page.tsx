@@ -58,11 +58,12 @@ export default function ProfilePage() {
   const [connectBusy, setConnectBusy] = useState(false);
 
   useEffect(() => {
-    if (!supabase) return;
-    supabase.auth.getUser().then(async ({ data }) => {
+    const client = supabase;
+    if (!client) return;
+    client.auth.getUser().then(async ({ data }) => {
       if (!data.user) return;
       setUser(data.user);
-      const { data: row, error: loadError } = await supabase
+      const { data: row, error: loadError } = await client
         .from("paver_profiles").select("*").eq("user_id", data.user.id).maybeSingle();
       if (loadError) { setError(loadError.message); return; }
       const next = row ? row as Profile : emptyProfile(data.user.id, data.user.email || "");
@@ -71,7 +72,7 @@ export default function ProfilePage() {
       setCategories((next.service_categories || []).join(", "));
       setInterests((next.interests || []).join(", "));
       if (next.profile_photo_path) {
-        const { data: image } = supabase.storage.from("paver-profile-photos").getPublicUrl(next.profile_photo_path);
+        const { data: image } = client.storage.from("paver-profile-photos").getPublicUrl(next.profile_photo_path);
         setPhotoUrl(image.publicUrl);
       }
     });
