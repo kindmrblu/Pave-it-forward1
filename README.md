@@ -13,6 +13,7 @@ Feature preview (public link): https://pave-it-forward1-66pptp2p2-blake-tanners-
 - Impact map: /impact
 - Paver University: /university
 - Paver profile: /profile
+- Community partner application: /partner
 - Administrator moderation: /admin
 
 The feature preview is not the production release. The production branch is intentionally kept separate while payments and final end-to-end testing remain incomplete.
@@ -24,6 +25,8 @@ The feature preview is not the production release. The production branch is inte
 - Peer-to-peer Paver connection requests, accept/decline, and private messages.
 - Decline/assignment workflow and private applicant roster.
 - Live directory of discoverable Paver profiles and verified organizations.
+- Community partner applications, administrator verification, and public partner website/logo links.
+- Paver-to-Paver connection requests and private messages.
 - Opt-in world footprints and public impact map with location precision controls.
 - Private Paver profile photos with short-lived signed URLs.
 - Paver University enrollment, eight lesson modules, server-scored knowledge checks, and a final Paver Graduate assessment.
