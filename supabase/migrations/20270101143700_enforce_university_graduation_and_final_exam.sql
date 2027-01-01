@@ -10,6 +10,7 @@ revoke delete on public.paver_university_course_progress from authenticated;
 revoke insert, update on public.paver_university_course_progress from authenticated;
 grant select on public.paver_university_course_progress to authenticated;
 
+drop function if exists public.submit_paver_university_assessment(text,integer[]);
 create or replace function public.submit_paver_university_assessment(p_course_code text,p_answers integer[])
 returns table(score integer, passed boolean, attempt_number integer, graduated boolean)
 language plpgsql security definer set search_path = ''
