@@ -75,9 +75,7 @@ export default function UniversityPage(){
   if(e){setError(e.message);return;}
   const next=[...new Set([...completed,code])];setCompleted(next);
   if(next.length===courses.length){
-   const {data,error:graduationError}=await supabase.from("paver_university_enrollments").update({graduated_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("user_id",user.id).select("*").single();
-   if(!graduationError&&data)setEnrollment(data);
-   setNotice("All eight course acknowledgements are saved. Your learning record is complete; any formal Graduate or Master Paver recognition still requires the applicable assessment and review.");
+   setNotice("All eight course acknowledgements are saved. Formal Graduate or Master Paver recognition still requires a separate assessment and review.");
   }else setNotice("Course completion saved to your Paver University record.");
  }
 
