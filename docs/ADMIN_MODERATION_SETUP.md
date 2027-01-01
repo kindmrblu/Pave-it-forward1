@@ -39,6 +39,7 @@ Ask the moderator to sign out and back in so their JWT refreshes. Do not grant t
 
 - View pending listing and deed submissions.
 - Approve a pending submission, making it public according to the existing public-feed policies.
-- Reject a pending submission.
+- Reject a pending submission with a required reason.
+- Record moderator, decision, optional note, and timestamp in a private moderation audit table. The audit table is not readable by browser clients.
 
 The moderation RPCs are callable by authenticated users at the API layer but explicitly reject requests unless the verified JWT app metadata has `role=admin`. Anonymous execution is revoked. Keep these checks in the database even though the UI also hides the queue from non-admins.
