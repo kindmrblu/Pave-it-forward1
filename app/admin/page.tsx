@@ -55,7 +55,7 @@ export default function AdminModerationPage(){
  }
 
  return <main className="admin-shell">
-  <header><Link href="/">✳ PAVE IT FORWARD</Link><Link href="/">Back to community</Link></header>
+  <header><Link href="/">✳ PAVE IT FORWARD</Link><nav><Link href="/admin/invitations">Manage invitations</Link><Link href="/">Back to community</Link></nav></header>
   <section className="intro"><span>COMMUNITY OPERATIONS</span><h1>Moderation queue</h1><p>Review pending needs and deed submissions before they become public.</p></section>
   {!checked?<p>Checking administrator access…</p>:!isAdmin?<section className="panel"><h2>Administrator access required</h2><p>This area is restricted. Sign in with an account whose trusted Supabase app metadata has the role <code>admin</code>.</p><Link href="/">Return to Pave It Forward</Link></section>:<>
    {notice&&<p className="notice" role="status">{notice}</p>}
