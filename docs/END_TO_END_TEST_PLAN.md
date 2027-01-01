@@ -2,7 +2,7 @@
 
 Run this plan against the feature preview with separate test accounts. Do not use real payment details or attempt live charges.
 
-## Accounts and roles
+## Invitation-only signup\n\n1. Confirm the Supabase **Before User Created** Auth Hook is enabled and points to `public.hook_restrict_signup_to_invited_emails`.\n2. Attempt account creation with an email address that has no invitation; confirm Auth rejects it.\n3. As the trusted administrator, create an invitation for a new test email in `/admin/invitations`.\n4. Sign up with that exact email; confirm the account is created and the invitation is marked accepted.\n5. Attempt to use the same invitation for a second account; confirm it is rejected.\n6. Revoke a pending invitation and confirm the matching email can no longer create an account.\n7. Confirm existing accounts can still sign in.\n\n## Accounts and roles
 
 Create at least three test users:
 - Paver A: a discoverable Paver profile.
