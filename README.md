@@ -32,13 +32,18 @@ The feature preview is not the production release. The production branch is inte
 - Paver University enrollment, eight lesson modules, server-scored knowledge checks, and a final Paver Graduate assessment.
 - Role-gated moderation queue for pending listings and deed submissions, including rejection reasons and private audit records.
 
-## Not enabled yet
+## Revenue and donations — not enabled yet
 
-- Paid-task payment collection, webhook processing, delayed Paver transfers, refunds, and disputes.
-- Voluntary donation checkout.
-- Live end-to-end payment testing.
+- Paid-task payment collection, webhook processing, delayed Paver transfers, refunds, and disputes are not implemented.
+- Voluntary Paver-support checkout is not implemented.
+- Charitable donation checkout through a fiscal sponsor is not implemented.
+- Live end-to-end payment testing has not been completed.
 
-The planned paid-task model is a separate $0.99 customer fee and a separate $0.99 Paver fee outside the posted task amount. Payment implementation is tracked in GitHub issue #3 and documented in docs/PAYMENTS_ARCHITECTURE.md. Do not accept real payments until the test-mode lifecycle and policies are complete.
+The confirmed paid-task model is a separate $0.99 customer fee and a separate $0.99 Paver fee. The Paver receives the full posted task amount; their $0.99 fee must be charged separately and must never be deducted from the task payout. Both parties must accept the disclosed fees before payment. For example, a $25 task means the customer pays $25.99, the Paver receives $25.00, and the Paver separately pays $0.99.
+
+Supporter contributions to individual Pavers are separate voluntary support payments and are not represented as tax-deductible gifts. Charitable donations will be handled through a selected fiscal sponsor under a written agreement, with separate funds, records, receipts, and approved charitable purposes. Pave It Forward remains the public-facing brand; the sponsor can stay visually secondary but must be identified wherever legally or contractually required.
+
+Payment implementation and launch gates are documented in docs/PAYMENTS_ARCHITECTURE.md and tracked in GitHub issue #3. Do not accept real payments or donations until the test-mode lifecycle, sponsor agreement, and policies are complete.
 
 ## Local development
 
@@ -72,4 +77,4 @@ Never put Supabase service-role keys or Stripe secret keys in NEXT_PUBLIC variab
 
 ## Release gate
 
-The feature branch remains in draft pull request #2. Before production promotion, confirm the correct Stripe account and test-mode access, implement and test the payment/webhook/transfer lifecycle, assign authorized moderators, and complete end-to-end tests for signup, listing, photos, applications, assignment, University assessments, privacy, payments, donations, and disputes.
+The feature branch remains in draft pull request #2. Before production promotion, confirm the correct Stripe account and test-mode access, implement and test customer task charges, separate Paver fee collection, delayed full-amount Paver transfers, supporter payments, sponsor-approved charitable donations, webhooks, refunds and disputes; assign authorized moderators; and complete end-to-end tests for signup, listing, photos, applications, assignment, University assessments, privacy, payments, donations, and disputes.
