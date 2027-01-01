@@ -124,7 +124,6 @@ export default function UniversityPage(){
  const [attempts,setAttempts]=useState<Record<string,{score:number;passed:boolean;attempt:number}>>({});
  const [answers,setAnswers]=useState<Record<string,number[]>>({});
  const [activeCourse,setActiveCourse]=useState("01");
- const [result,setResult]=useState<{score:number;passed:boolean;attempt:number;graduated:boolean}|null>(null);
  const [accepted,setAccepted]=useState(false);
  const [pledge,setPledge]=useState(false);
  const [busy,setBusy]=useState(false);
@@ -184,14 +183,14 @@ export default function UniversityPage(){
   const course=courses.find(x=>x.code===activeCourse);
   const submitted=answers[activeCourse]||[];
   if(!course||submitted.length!==course.questions.length||submitted.some(x=>x<0)){setError("Answer all questions before submitting.");return;}
-  setBusy(true);setError("");setNotice("");setResult(null);
+  setBusy(true);setError("");setNotice("");
   const {data,error:e}=await supabase.rpc("submit_paver_university_assessment",{p_course_code:activeCourse,p_answers:submitted});
   setBusy(false);
   if(e){setError(e.message);return;}
   const row=Array.isArray(data)?data[0]:data;
   if(!row){setError("The assessment result could not be read. Please refresh and try again.");return;}
   const next={score:Number(row.score),passed:!!row.passed,attempt:Number(row.attempt_number),graduated:!!row.graduated};
-  setResult(next);setAttempts(current=>({...current,[activeCourse]:next}));
+  setAttempts(current=>({...current,[activeCourse]:next}));
   if(next.passed)setCompleted(current=>current.includes(activeCourse)?current:[...current,activeCourse]);
   if(next.graduated)setEnrollment((current:any)=>current?{...current,graduated_at:current.graduated_at||new Date().toISOString()}:current);
   setNotice(next.graduated?"You passed the final assessment. Your Paver Graduate milestone is now recorded.":next.passed?"You passed. Your course completion is saved to your Paver University record.":("You did not reach the "+(activeCourse==="09"?"80%":"75%")+" pass mark. Review the lesson and try again."));
@@ -207,7 +206,7 @@ export default function UniversityPage(){
   <section className="uni-hero"><span>PAVE IT FORWARD UNIVERSITY</span><h1>Learn the standard.<br/>Live the mission.</h1><p>Every Paver deserves a shared foundation in safety, respect, fairness, and responsibility—whether they help with their hands, knowledge, resources, or connections.</p><div className="uni-motto">Goodness has a destination. Every deed leaves a footprint.</div></section>
   <section className="levels"><div className="section-title"><span>THE LEARNING JOURNEY</span><h2>One identity. Earned recognition.</h2><p>Everyone is a Paver. These titles describe learning and leadership—not a person's worth or their ability to contribute.</p></div><div className="level-grid">{levels.map((l,i)=><article key={l[0]}><b>LEVEL {String(i).padStart(2,"0")}</b><h3>{l[0]}</h3><p>{l[1]}</p></article>)}</div></section>
   <section className="curriculum"><div className="section-title"><span>REQUIRED CURRICULUM</span><h2>Eight core courses. One final assessment.</h2><p>{completed.filter(code=>code!=="09").length} of 8 core courses passed. Core assessments require 75%; the final 10-question assessment requires 80%.</p></div>
-   <div className="course-grid">{courses.map(course=><button key={course.code} className={"course-card "+(activeCourse===course.code?"selected":"")} onClick={()=>{setActiveCourse(course.code);setResult(attempts[course.code]||null);setNotice("");setError("");}}><span>{course.code==="09"?"FINAL ASSESSMENT":"COURSE "+course.code}</span><strong>{course.title}</strong><small>{course.summary}</small><b>{completed.includes(course.code)?"PASSED ✓":attempts[course.code]?"LAST SCORE "+attempts[course.code].score+"%":"LESSON + ASSESSMENT"}</b></button>)}</div>
+   <div className="course-grid">{courses.map(course=><button key={course.code} className={"course-card "+(activeCourse===course.code?"selected":"")} onClick={()=>{setActiveCourse(course.code);setNotice("");setError("");}}><span>{course.code==="09"?"FINAL ASSESSMENT":"COURSE "+course.code}</span><strong>{course.title}</strong><small>{course.summary}</small><b>{completed.includes(course.code)?"PASSED ✓":attempts[course.code]?"LAST SCORE "+attempts[course.code].score+"%":"LESSON + ASSESSMENT"}</b></button>)}</div>
    <article className="lesson-panel"><div className="lesson-head"><span>COURSE {current.code}</span><h2>{current.title}</h2><p>{current.summary}</p></div><div className="lesson-copy"><h3>Required lesson</h3>{current.lesson.map((p,i)=><p key={i}>{p}</p>)}</div><div className="assessment"><div className="assessment-head"><div><span>KNOWLEDGE CHECK</span><h3>Show what you learned</h3></div><b>75% TO PASS</b></div>{current.questions.map((q,qi)=><fieldset key={qi}><legend>{qi+1}. {q.prompt}</legend>{q.options.map((option,oi)=><label key={oi}><input type="radio" name={"q-"+current.code+"-"+qi} checked={currentAnswers[qi]===oi} onChange={()=>setAnswer(current.code,qi,oi)}/>{option}</label>)}</fieldset>)}<button className="submit-assessment" disabled={!enrollment||!allAnswered||busy||completed.includes(current.code)||(current.code==="09"&&corePassed!==8)} onClick={submitAssessment}>{busy?"Submitting…":completed.includes(current.code)?(current.code==="09"?"Graduate assessment passed":"Course passed"):current.code==="09"?"Submit final assessment":"Submit knowledge check"}</button>{current.code==="09"&&corePassed!==8&&<p className="attempt-note">Pass all eight core courses before the final assessment unlocks.</p>}{attempts[current.code]&&<p className="attempt-note">Latest attempt: {attempts[current.code].score}% · {attempts[current.code].passed?"Passed":"Not passed"} · Attempt {attempts[current.code].attempt}</p>}</div>
    </article>
   </section>
