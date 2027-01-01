@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useCallback, useEffect, useState } from "react";
+import { type FormEvent, useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
 type Invitation = { id:string; email:string; created_at:string; expires_at:string; accepted_at:string|null; revoked_at:string|null };
