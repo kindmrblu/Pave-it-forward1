@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
-type Organization={id:string;public_name:string;description:string;industry:string|null;website_url:string|null;logo_url:string|null;city:string|null;region:string|null;country:string|null;visibility:"private"|"public";map_visible:boolean;verification_status:"pending"|"verified"|"rejected";created_at:string};
+type Organization={id:string;public_name:string;description:string;industry:string|null;website_url:string|null;logo_url:string|null;city:string|null;region:string|null;country:string|null;visibility:"private"|"public";map_visible:boolean;verification_status:"pending"|"verified"|"rejected";created_at:string;review_reason:string|null};
 
 export default function PartnerPage(){
  const [user,setUser]=useState<any>(null);
@@ -77,7 +77,7 @@ export default function PartnerPage(){
     {notice&&<p className="notice" role="status">{notice}</p>}{error&&<p className="error" role="alert">{error}</p>}
     <small>Verification is controlled by Pave It Forward administrators. Submitting this form does not make the organization verified or public immediately.</small>
    </form>
-   <aside className="panel status-panel"><span className="eyebrow">YOUR APPLICATIONS</span><h2>Partner status</h2>{applications.length===0?<p className="muted">You have not submitted an organization application yet.</p>:applications.map(a=><article key={a.id}><div className="status-row"><b>{a.public_name}</b><span className={"status "+a.verification_status}>{a.verification_status==="verified"?"VERIFIED":a.verification_status==="rejected"?"NOT APPROVED":"PENDING REVIEW"}</span></div><p>{a.description}</p><small>{[a.city,a.region,a.country].filter(Boolean).join(", ")||"Location not shared"} · {a.visibility==="public"?"Public after verification":"Private"}</small>{a.verification_status==="rejected"&&<p className="muted">You may submit a revised application.</p>}</article>)}</aside>
+   <aside className="panel status-panel"><span className="eyebrow">YOUR APPLICATIONS</span><h2>Partner status</h2>{applications.length===0?<p className="muted">You have not submitted an organization application yet.</p>:applications.map(a=><article key={a.id}><div className="status-row"><b>{a.public_name}</b><span className={"status "+a.verification_status}>{a.verification_status==="verified"?"VERIFIED":a.verification_status==="rejected"?"NOT APPROVED":"PENDING REVIEW"}</span></div><p>{a.description}</p><small>{[a.city,a.region,a.country].filter(Boolean).join(", ")||"Location not shared"} · {a.visibility==="public"?"Public after verification":"Private"}</small>{a.verification_status==="rejected"&&<p className="muted">Review note: {a.review_reason||"You may submit a revised application."}</p>}</article>)}</aside>
   </div>}
   <footer>Goodness has a destination. Every deed leaves a footprint.</footer>
   <style jsx>{`
