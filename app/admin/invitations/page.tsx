@@ -55,8 +55,8 @@ export default function InvitationsPage(){
    <Link href="/" style={{fontWeight:900,color:"#102A43",textDecoration:"none"}}>✳ PAVE IT FORWARD</Link>
    <nav style={{display:"flex",gap:18}}><Link href="/admin">Moderation</Link><Link href="/">Community</Link></nav>
   </header>
-  <section style={{padding:"42px 0 24px"}}><span style={{fontSize:10,letterSpacing:".16em",fontWeight:900,color:"#2563EB"}}>PRIVATE FIRST RELEASE</span><h1 style={{fontSize:48,letterSpacing:"-.05em",margin:"10px 0"}}>Member invitations</h1><p>Only email addresses you approve can create new Pave It Forward accounts.</p></section>
-  {!checked?<p>Checking administrator access…</p>:!isAdmin?<section style={{background:"white",border:"1px solid #DCE6F1",borderRadius:15,padding:22}}><h2>Administrator access required</h2><p>Only the trusted project administrator can create or revoke invitations.</p><Link href="/">Return to community</Link></section>:<>
+  <section style={{padding:"42px 0 24px"}}><span style={{fontSize:10,letterSpacing:".16em",fontWeight:900,color:"#2563EB"}}>PRIVATE FIRST RELEASE</span><h1 style={{fontSize:48,letterSpacing:"-.05em",margin:"10px 0"}}>Member invitations</h1><p>After the Supabase Auth Hook is enabled, only email addresses you approve can create new Pave It Forward accounts.</p></section>
+  {!checked?<p>Checking administrator access…</p>:!isAdmin?<section style={{background:"white",border:"1px solid #DCE6F1",borderRadius:15,padding:22}}><h2>Administrator access required</h2><p>Only the trusted project administrator can create or revoke invitations. The signup restriction still requires the Supabase Auth Hook to be enabled in the project dashboard.</p><Link href="/">Return to community</Link></section>:<>
    {notice&&<p role="status" style={{padding:12,background:"#EAF3FF",color:"#17436B",borderRadius:9}}>{notice}</p>}
    {error&&<p role="alert" style={{padding:12,background:"#FFF0ED",color:"#A33E2D",borderRadius:9}}>{error}</p>}
    <section style={{background:"white",border:"1px solid #DCE6F1",borderRadius:15,padding:22,margin:"12px 0"}}>
