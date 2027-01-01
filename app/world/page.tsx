@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
-type Member = { id:string; name:string; role:string; place:string; help:string; kind:"Paver"|"Company"; photoUrl?:string };
+type Member = { id:string; name:string; role:string; place:string; help:string; kind:"Paver"|"Company"; photoUrl?:string; websiteUrl?:string };
 export default function WorldPage() {
  const [members,setMembers]=useState<Member[]>([]);
  const [filter,setFilter]=useState("All");
