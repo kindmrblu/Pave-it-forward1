@@ -21,7 +21,7 @@ export default function WorldPage() {
    supabase.auth.getUser(),
    supabase.from("paver_profiles").select("user_id,display_name,headline,city,state_region,country,skills,service_categories,profile_photo_path,is_discoverable").eq("is_discoverable",true).limit(100),
    supabase.from("organization_profiles").select("id,public_name,description,industry,city,region,country,visibility,verification_status").eq("visibility","public").eq("verification_status","verified").limit(100)
-  ]).then(([auth,pavers,orgs])=>{
+  ]).then(async([auth,pavers,orgs])=>{
    if(!alive)return;
    setUser(auth.data.user);
    if(pavers.error||orgs.error){setError("The live community directory could not be loaded. Please try again later.");setLoading(false);return;}
