@@ -13,6 +13,7 @@ export default function PartnerPage(){
  const [description,setDescription]=useState("");
  const [industry,setIndustry]=useState("");
  const [website,setWebsite]=useState("");
+ const [logoUrl,setLogoUrl]=useState("");
  const [city,setCity]=useState("");
  const [region,setRegion]=useState("");
  const [country,setCountry]=useState("US");
@@ -42,19 +43,19 @@ export default function PartnerPage(){
   e.preventDefault();
   if(!supabase||!user)return;
   if(name.trim().length<2||description.trim().length<20){setError("Add an organization name and a description of at least 20 characters.");return;}
-  if(website.trim()){
-   try{const url=new URL(website);if(!["http:","https:"].includes(url.protocol))throw new Error();}catch{setError("Enter a valid website beginning with https:// or http://.");return;}
+  for(const [value,label] of [[website,"website"],[logoUrl,"logo image"]] as const){
+   if(value.trim())try{const url=new URL(value);if(!["http:","https:"].includes(url.protocol))throw new Error();}catch{setError("Enter a valid "+label+" URL beginning with https:// or http://.");return;}
   }
   setBusy(true);setError("");setNotice("");
   const payload={
    owner_id:user.id,public_name:name.trim(),description:description.trim(),industry:industry.trim()||null,
-   website_url:website.trim()||null,city:city.trim()||null,region:region.trim()||null,country:country.trim()||null,
+   website_url:website.trim()||null,logo_url:logoUrl.trim()||null,city:city.trim()||null,region:region.trim()||null,country:country.trim()||null,
    visibility:publicListing?"public":"private",map_visible:false
   };
   const {error:insertError}=await supabase.from("organization_profiles").insert(payload);
   setBusy(false);
   if(insertError){setError(insertError.message);return;}
-  setName("");setDescription("");setIndustry("");setWebsite("");setCity("");setRegion("");
+  setName("");setDescription("");setIndustry("");setWebsite("");setLogoUrl("");setCity("");setRegion("");
   setNotice("Your community partner application was submitted for verification.");
   await loadApplications();
  }
@@ -69,6 +70,7 @@ export default function PartnerPage(){
     <label>What can you contribute?<textarea value={description} onChange={e=>setDescription(e.target.value)} minLength={20} maxLength={1200} required placeholder="Describe resources, services, equipment, skills, opportunities, or community support you can offer." /></label>
     <label>Industry or category<input value={industry} onChange={e=>setIndustry(e.target.value)} maxLength={80} placeholder="Construction, food, education, transport…"/></label>
     <label>Website<input type="url" value={website} onChange={e=>setWebsite(e.target.value)} maxLength={500} placeholder="https://example.org"/></label>
+    <label>Logo image URL (optional)<input type="url" value={logoUrl} onChange={e=>setLogoUrl(e.target.value)} maxLength={500} placeholder="https://example.org/logo.png"/></label>
     <div className="location-fields"><label>City<input value={city} onChange={e=>setCity(e.target.value)} maxLength={100}/></label><label>State / region<input value={region} onChange={e=>setRegion(e.target.value)} maxLength={100}/></label><label>Country<input value={country} onChange={e=>setCountry(e.target.value)} maxLength={80}/></label></div>
     <label className="check"><input type="checkbox" checked={publicListing} onChange={e=>setPublicListing(e.target.checked)}/> Make the organization profile public after it is verified.</label>
     <button disabled={busy||name.trim().length<2||description.trim().length<20}>{busy?"Submitting…":"Submit partner application"}</button>
