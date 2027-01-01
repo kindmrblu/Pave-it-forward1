@@ -183,7 +183,7 @@ export default function UniversityPage(){
   if(!supabase||!user||!enrollment)return;
   const course=courses.find(x=>x.code===activeCourse);
   const submitted=answers[activeCourse]||[];
-  if(!course||submitted.length!==course.questions.length||submitted.some(x=>x<0)){setError("Answer all four questions before submitting.");return;}
+  if(!course||submitted.length!==course.questions.length||submitted.some(x=>x<0)){setError("Answer all questions before submitting.");return;}
   setBusy(true);setError("");setNotice("");setResult(null);
   const {data,error:e}=await supabase.rpc("submit_paver_university_assessment",{p_course_code:activeCourse,p_answers:submitted});
   setBusy(false);
