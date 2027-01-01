@@ -36,14 +36,22 @@ export default function UniversityPage(){
  useEffect(()=>{
   const client=supabase;
   if(!client)return;
+  client.auth.getUser().then(({data})=>setUser(data.user||null));
+  const {data:{subscription}}=client.auth.onAuthStateChange((_event,session)=>setUser(session?.user||null));
+  return()=>subscription.unsubscribe();
+ },[]);
+
+ useEffect(()=>{
+  const client=supabase;
+  if(!client||!user){
+   setEnrollment(null);setCompleted([]);setAccepted(false);setPledge(false);
+   return;
+  }
   let alive=true;
-  client.auth.getUser().then(async({data})=>{
-   if(!alive||!data.user)return;
-   setUser(data.user);
-   const [e,p]=await Promise.all([
-    client.from("paver_university_enrollments").select("*").eq("user_id",data.user.id).maybeSingle(),
-    client.from("paver_university_course_progress").select("course_code").eq("user_id",data.user.id)
-   ]);
+  Promise.all([
+   client.from("paver_university_enrollments").select("*").eq("user_id",user.id).maybeSingle(),
+   client.from("paver_university_course_progress").select("course_code").eq("user_id",user.id)
+  ]).then(([e,p])=>{
    if(!alive)return;
    if(e.error||p.error){setError("University records could not be loaded. Please try again.");return;}
    setEnrollment(e.data);
@@ -51,9 +59,8 @@ export default function UniversityPage(){
    setPledge(!!e.data?.commitment_accepted_at);
    setCompleted((p.data||[]).map(x=>x.course_code));
   });
-  const {data:{subscription}}=client.auth.onAuthStateChange((_event,session)=>{if(!session?.user){setUser(null);setEnrollment(null);setCompleted([]);}else setUser(session.user);});
-  return()=>{alive=false;subscription.unsubscribe();};
- },[]);
+  return()=>{alive=false;};
+ },[user?.id]);
 
  async function enroll(){
   if(!supabase||!user){setError("Sign in first to save your University enrollment.");return;}
