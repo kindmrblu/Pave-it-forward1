@@ -26,7 +26,6 @@ The feature preview is not the production release. The production branch is inte
 - Decline/assignment workflow and private applicant roster.
 - Live directory of discoverable Paver profiles and verified organizations.
 - Community partner applications, administrator verification, and public partner website/logo links.
-- Paver-to-Paver connection requests and private messages.
 - Opt-in world footprints and public impact map with location precision controls.
 - Private Paver profile photos with short-lived signed URLs.
 - Paver University enrollment, eight lesson modules, server-scored knowledge checks, and a final Paver Graduate assessment.
