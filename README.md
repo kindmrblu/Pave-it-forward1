@@ -21,6 +21,7 @@ The feature preview is not the production release. The production branch is inte
 
 - Need listings with photos and visible paid-task offers.
 - Paver applications and owner selection of one responder.
+- Peer-to-peer Paver connection requests, accept/decline, and private messages.
 - Decline/assignment workflow and private applicant roster.
 - Live directory of discoverable Paver profiles and verified organizations.
 - Opt-in world footprints and public impact map with location precision controls.
