@@ -37,8 +37,9 @@ Ask the moderator to sign out and back in so their JWT refreshes. Do not grant t
 
 ## What moderators can do
 
-- View pending listing and deed submissions.
-- Approve a pending submission, making it public according to the existing public-feed policies.
+- View pending listing, deed, and community partner submissions.
+- Approve a pending listing or deed, making it public according to the existing public-feed policies.
+- Verify or reject a community partner application. Verified organizations appear in the public partner directory only when the owner selected public visibility.
 - Reject a pending submission with a required reason.
 - Record moderator, decision, optional note, and timestamp in a private moderation audit table. The audit table is not readable by browser clients.
 
