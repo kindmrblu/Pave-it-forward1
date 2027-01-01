@@ -44,3 +44,18 @@ Ask the moderator to sign out and back in so their JWT refreshes. Do not grant t
 - Record moderator, decision, optional note, and timestamp in a private moderation audit table. The audit table is not readable by browser clients.
 
 The moderation RPCs are callable by authenticated users at the API layer but explicitly reject requests unless the verified JWT app metadata has `role=admin`. Anonymous execution is revoked. Keep these checks in the database even though the UI also hides the queue from non-admins.
+
+
+## Invitation-only first release
+
+The first release is invitation-only. The migration `20270101150000_invitation_only_access.sql` creates a private invitation registry, administrator-only invitation management RPCs, and the `hook_restrict_signup_to_invited_emails(event jsonb)` Auth Hook function.
+
+After applying the migration:
+
+1. Assign the verified founder account the trusted `app_metadata.role = admin` using the administrator procedure above.
+2. In Supabase Dashboard, open **Authentication → Hooks**.
+3. Enable **Before User Created** and select the Postgres function `public.hook_restrict_signup_to_invited_emails`.
+4. Save the hook, then test a new uninvited email (must be rejected) and an invited email (must be allowed).
+5. Sign in as the administrator and open `/admin/invitations` to add, review, or revoke invited email addresses. Invitations expire after 30 days and are single-use.
+
+Existing accounts can continue signing in. New account creation is blocked only after the Before User Created hook is enabled. Do not announce the first release as invitation-only until that hook has been enabled and both negative and positive signup tests pass.
