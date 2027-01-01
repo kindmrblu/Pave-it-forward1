@@ -62,7 +62,7 @@ export default function AdminModerationPage(){
    {error&&<p className="error" role="alert">{error}</p>}
    <div className="queue-head"><h2>Waiting for review</h2><span>{items.length} pending</span><button onClick={load}>Refresh</button></div>
    {items.length===0?<section className="panel"><h3>Queue is clear.</h3><p>New submissions awaiting review will appear here.</p></section>:<div className="queue">{items.map(item=><article key={item.item_type+item.id} className="panel">
-    <div className="meta"><span>{item.item_type==="listing"?"COMMUNITY NEED":"GOOD DEED"}</span><span>{new Date(item.created_at).toLocaleString()}</span></div>
+    <div className="meta"><span>{item.item_type==="listing"?"COMMUNITY NEED":item.item_type==="deed"?"GOOD DEED":"COMMUNITY PARTNER"}</span><span>{new Date(item.created_at).toLocaleString()}</span></div>
     <h2>{item.title}</h2><p className="category">{item.category} · {item.display_name||"Community member"}{item.price!==null?" · $"+Number(item.price).toFixed(2):""}</p>
     <p>{item.description}</p>
     <label className="reason-label">Review note {item.item_type==="deed"||item.item_type==="listing"?"(required for rejection)":""}<textarea value={reasons[item.id]||""} onChange={e=>setReasons(current=>({...current,[item.id]:e.target.value}))} placeholder="Add context for the moderation record or rejection reason…" maxLength={1000}/></label>
