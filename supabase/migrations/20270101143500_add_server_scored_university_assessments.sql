@@ -38,10 +38,10 @@ declare
   v_passed boolean := false;
 begin
   if v_user is null then raise exception 'Sign in to submit a course assessment'; end if;
-  if p_course_code not in ('01','02','03','04','05','06','07','08') then
+  if p_course_code is null or p_course_code not in ('01','02','03','04','05','06','07','08') then
     raise exception 'Unknown Paver University course';
   end if;
-  if p_answers is null or array_length(p_answers,1) <> 4
+  if p_answers is null or coalesce(array_length(p_answers,1),0) <> 4
      or exists (select 1 from unnest(p_answers) a where a < 0 or a > 3) then
     raise exception 'Answer all four questions before submitting';
   end if;
