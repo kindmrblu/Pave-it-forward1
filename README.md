@@ -68,6 +68,7 @@ Never put Supabase service-role keys or Stripe secret keys in NEXT_PUBLIC variab
 - docs/PAVER_UNIVERSITY.md — required curriculum and graduation criteria.
 - docs/ADMIN_MODERATION_SETUP.md — safe administrator setup.
 - docs/PAYMENTS_ARCHITECTURE.md — Stripe Connect marketplace design and payment launch gates.
+- docs/END_TO_END_TEST_PLAN.md — test-account checklist for network, partners, University, marketplace, and privacy.
 
 ## Release gate
 
