@@ -87,7 +87,7 @@ const courses:Course[]=[
   {prompt:"What should you do if you suspect unsafe or exploitative conduct?",options:["Confront the person in a risky situation.","Report the concern through the platform's designated channel and preserve relevant facts.","Publish private details online.","Ignore it if the person is popular."]},
   {prompt:"What must never be used to exploit a person's need?",options:["Clear communication.","A fair agreement.","Pressure, coercion, or demands that take advantage of vulnerability.","A respectful refusal."]},
   {prompt:"How should a Paver Mentor role be earned?",options:["Through demonstrated responsibility, service, and approval under the program's standards.","By paying a fee.","By completing the most tasks in a week.","By requesting the title publicly."]}
- ]}
+ ]},
 
  {code:"09",title:"Final Paver Graduate Assessment",summary:"A cumulative assessment covering all eight required courses.",lesson:[
   "The final assessment checks whether you can apply the shared Paver standards across marketplace use, agreements, safety, communication, completion, privacy, and community responsibility.",
