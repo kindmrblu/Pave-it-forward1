@@ -16,6 +16,7 @@ export default function AdminModerationPage(){
  const [busy,setBusy]=useState("");
  const [error,setError]=useState("");
  const [notice,setNotice]=useState("");
+ const [reasons,setReasons]=useState<Record<string,string>>({});
 
  const load=useCallback(async()=>{
   if(!supabase)return;
@@ -45,7 +46,7 @@ export default function AdminModerationPage(){
   if(!supabase||!isAdmin)return;
   setBusy(item.id);setError("");setNotice("");
   const {error:reviewError}=await supabase.rpc("review_pending_moderation_item",{
-   p_item_type:item.item_type,p_item_id:item.id,p_decision:decision
+   p_item_type:item.item_type,p_item_id:item.id,p_decision:decision,p_reason:reasons[item.id]||null
   });
   setBusy("");
   if(reviewError){setError(reviewError.message);return;}
@@ -64,6 +65,7 @@ export default function AdminModerationPage(){
     <div className="meta"><span>{item.item_type==="listing"?"COMMUNITY NEED":"GOOD DEED"}</span><span>{new Date(item.created_at).toLocaleString()}</span></div>
     <h2>{item.title}</h2><p className="category">{item.category} · {item.display_name||"Community member"}{item.price!==null?" · $"+Number(item.price).toFixed(2):""}</p>
     <p>{item.description}</p>
+    <label className="reason-label">Review note {item.item_type==="deed"||item.item_type==="listing"?"(required for rejection)":""}<textarea value={reasons[item.id]||""} onChange={e=>setReasons(current=>({...current,[item.id]:e.target.value}))} placeholder="Add context for the moderation record or rejection reason…" maxLength={1000}/></label>
     <div className="actions"><button disabled={!!busy} onClick={()=>review(item,"approved")}>{busy===item.id?"Saving…":"Approve"}</button><button className="reject" disabled={!!busy} onClick={()=>review(item,"rejected")}>Reject</button></div>
    </article>)}</div>}
   </>}
@@ -73,7 +75,7 @@ export default function AdminModerationPage(){
    header{height:70px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #DCE6F1}header a:first-child{font-weight:900;color:#102A43;text-decoration:none}header a:last-child{font-size:13px;color:#526579;text-decoration:none}
    .intro{padding:42px 0 24px}.intro span{font-size:10px;letter-spacing:.16em;font-weight:900;color:#2563EB}.intro h1{font-size:clamp(34px,6vw,52px);letter-spacing:-.05em;margin:10px 0}.intro p{color:#526579;line-height:1.6}
    .queue-head{display:flex;align-items:center;gap:15px;margin:12px 0}.queue-head h2{margin-right:auto}.queue-head span{font-size:12px;color:#526579}.queue-head button,.actions button{border:0;background:#2563EB;color:white;border-radius:9px;padding:11px 15px;font-weight:800;cursor:pointer}
-   .queue{display:grid;gap:14px}.panel{background:white;border:1px solid #DCE6F1;border-radius:15px;padding:22px;margin:12px 0}.panel h2{margin:12px 0 6px;font-size:21px}.panel p{color:#526579;line-height:1.6}.meta{display:flex;justify-content:space-between;gap:12px;color:#718096;font-size:10px;font-weight:800;letter-spacing:.08em}.category{font-size:12px}.actions{display:flex;gap:10px;margin-top:18px}.actions .reject{background:#EAF3FF;color:#17436B}.notice,.error{padding:12px 15px;border-radius:9px;font-size:13px}.notice{background:#EAF3FF;color:#17436B}.error{background:#FFF0ED;color:#A33E2D}footer{border-top:1px solid #DCE6F1;text-align:center;padding:26px 0 40px;color:#526579;font-size:12px}
+   .queue{display:grid;gap:14px}.panel{background:white;border:1px solid #DCE6F1;border-radius:15px;padding:22px;margin:12px 0}.panel h2{margin:12px 0 6px;font-size:21px}.panel p{color:#526579;line-height:1.6}.meta{display:flex;justify-content:space-between;gap:12px;color:#718096;font-size:10px;font-weight:800;letter-spacing:.08em}.category{font-size:12px}.reason-label{display:block;margin-top:14px;color:#526579;font-size:11px;font-weight:800}.reason-label textarea{display:block;width:100%;min-height:70px;resize:vertical;margin-top:7px;padding:11px;border:1px solid #DCE6F1;border-radius:9px;font:inherit;font-weight:400;color:#102A43}.actions{display:flex;gap:10px;margin-top:18px}.actions .reject{background:#EAF3FF;color:#17436B}.notice,.error{padding:12px 15px;border-radius:9px;font-size:13px}.notice{background:#EAF3FF;color:#17436B}.error{background:#FFF0ED;color:#A33E2D}footer{border-top:1px solid #DCE6F1;text-align:center;padding:26px 0 40px;color:#526579;font-size:12px}
   `}</style>
  </main>;
 }
