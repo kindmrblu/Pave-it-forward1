@@ -56,7 +56,7 @@ After applying the migration:
 2. In Supabase Dashboard, open **Authentication → Hooks**.
 3. Enable **Before User Created** and select the Postgres function `public.hook_restrict_signup_to_invited_emails`.
 4. Save the hook, then test a new uninvited email (must be rejected) and an invited email (must be allowed).
-5. Sign in as the administrator and open `/admin/invitations` to add, review, or revoke invited email addresses. Invitations expire after 30 days and are single-use.
+5. Sign in as the administrator and open `/admin/invitations` to add, review, or revoke invited email addresses. Invitations do not expire and are single-use. Once accepted, the person receives permanent membership; it does not expire or require a subscription.
 
 Existing accounts can continue signing in. New account creation is blocked only after the Before User Created hook is enabled. Do not announce the first release as invitation-only until that hook has been enabled and both negative and positive signup tests pass.
 
