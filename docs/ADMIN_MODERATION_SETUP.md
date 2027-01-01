@@ -59,3 +59,8 @@ After applying the migration:
 5. Sign in as the administrator and open `/admin/invitations` to add, review, or revoke invited email addresses. Invitations expire after 30 days and are single-use.
 
 Existing accounts can continue signing in. New account creation is blocked only after the Before User Created hook is enabled. Do not announce the first release as invitation-only until that hook has been enabled and both negative and positive signup tests pass.
+
+
+## First founder account bootstrap
+
+The project currently has no Supabase Auth users. Before enabling the Before User Created hook, create a single founder invitation for the founder's confirmed sign-in email. The invitation may have `created_by = NULL` only for this initial bootstrap; all invitations created through `/admin/invitations` require the trusted admin role and record the creator. After the founder signs up and confirms their email, assign `raw_app_meta_data.role = admin` to that verified user UUID using the SQL procedure above, then sign out and back in. Do not create a public signup exception or enable the hook before the founder invitation exists.
