@@ -34,14 +34,15 @@ export default function UniversityPage(){
  const [error,setError]=useState("");
 
  useEffect(()=>{
-  if(!supabase)return;
+  const client=supabase;
+  if(!client)return;
   let alive=true;
-  supabase.auth.getUser().then(async({data})=>{
+  client.auth.getUser().then(async({data})=>{
    if(!alive||!data.user)return;
    setUser(data.user);
    const [e,p]=await Promise.all([
-    supabase.from("paver_university_enrollments").select("*").eq("user_id",data.user.id).maybeSingle(),
-    supabase.from("paver_university_course_progress").select("course_code").eq("user_id",data.user.id)
+    client.from("paver_university_enrollments").select("*").eq("user_id",data.user.id).maybeSingle(),
+    client.from("paver_university_course_progress").select("course_code").eq("user_id",data.user.id)
    ]);
    if(!alive)return;
    if(e.error||p.error){setError("University records could not be loaded. Please try again.");return;}
@@ -50,7 +51,7 @@ export default function UniversityPage(){
    setPledge(!!e.data?.commitment_accepted_at);
    setCompleted((p.data||[]).map(x=>x.course_code));
   });
-  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{if(!session?.user){setUser(null);setEnrollment(null);setCompleted([]);}else setUser(session.user);});
+  const {data:{subscription}}=client.auth.onAuthStateChange((_event,session)=>{if(!session?.user){setUser(null);setEnrollment(null);setCompleted([]);}else setUser(session.user);});
   return()=>{alive=false;subscription.unsubscribe();};
  },[]);
 
