@@ -64,7 +64,7 @@ export default function ProfilePage() {
       if (!data.user) return;
       setUser(data.user);
       const { data: row, error: loadError } = await client
-        .from("paver_profiles").select("*").eq("user_id", data.user.id).maybeSingle();
+        .from("paver_profiles").select("user_id,display_name,country,region,bio,interests,is_discoverable,created_at,updated_at,headline,skills,service_categories,profile_photo_path,city,state_region,availability,updated_profile_at,stripe_charges_enabled,stripe_payouts_enabled").eq("user_id", data.user.id).maybeSingle();
       if (loadError) { setError(loadError.message); return; }
       const next = row ? row as Profile : emptyProfile(data.user.id, data.user.email || "");
       setProfile(next);
@@ -72,8 +72,8 @@ export default function ProfilePage() {
       setCategories((next.service_categories || []).join(", "));
       setInterests((next.interests || []).join(", "));
       if (next.profile_photo_path) {
-        const { data: image } = client.storage.from("paver-profile-photos").getPublicUrl(next.profile_photo_path);
-        setPhotoUrl(image.publicUrl);
+        const { data: image } = await client.storage.from("paver-profile-photos").createSignedUrl(next.profile_photo_path, 3600);
+        setPhotoUrl(image?.signedUrl || "");
       }
     });
   }, []);
@@ -123,8 +123,8 @@ export default function ProfilePage() {
     setProfile({ ...profile, ...payload, profile_photo_path: photoPath });
     setPhoto(null);
     if (photoPath) {
-      const { data } = supabase.storage.from("paver-profile-photos").getPublicUrl(photoPath);
-      setPhotoUrl(data.publicUrl);
+      const { data } = await supabase.storage.from("paver-profile-photos").createSignedUrl(photoPath, 3600);
+      setPhotoUrl(data?.signedUrl || "");
     }
     setNotice("Your Paver profile has been saved.");
   }
