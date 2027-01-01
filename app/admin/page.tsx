@@ -66,7 +66,7 @@ export default function AdminModerationPage(){
     <h2>{item.title}</h2><p className="category">{item.category} · {item.display_name||"Community member"}{item.price!==null?" · $"+Number(item.price).toFixed(2):""}</p>
     <p>{item.description}</p>
     <label className="reason-label">Review note {item.item_type==="deed"||item.item_type==="listing"?"(required for rejection)":""}<textarea value={reasons[item.id]||""} onChange={e=>setReasons(current=>({...current,[item.id]:e.target.value}))} placeholder="Add context for the moderation record or rejection reason…" maxLength={1000}/></label>
-    <div className="actions"><button disabled={!!busy} onClick={()=>review(item,"approved")}>{busy===item.id?"Saving…":"Approve"}</button><button className="reject" disabled={!!busy} onClick={()=>review(item,"rejected")}>Reject</button></div>
+    <div className="actions"><button disabled={!!busy} onClick={()=>review(item,"approved")}>{busy===item.id?"Saving…":"Approve"}</button><button className="reject" disabled={!!busy||!(reasons[item.id]||"").trim()} onClick={()=>review(item,"rejected")}>Reject</button></div>
    </article>)}</div>}
   </>}
   <footer>Goodness has a destination. Every deed leaves a footprint.</footer>
