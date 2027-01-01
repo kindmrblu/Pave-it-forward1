@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
 type QueueItem = {
- item_type:"listing"|"deed"; id:string; title:string; description:string;
+ item_type:"listing"|"deed"|"organization"; id:string; title:string; description:string;
  category:string; price:number|null; created_at:string; submitter_id:string|null; display_name:string|null;
 };
 
