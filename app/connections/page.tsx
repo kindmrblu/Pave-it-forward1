@@ -73,11 +73,12 @@ export default function ConnectionsPage(){
  async function respond(connection:Connection,decision:"accepted"|"declined"){
   if(!supabase||!user)return;
   setBusy(true);setError("");setNotice("");
-  const {error:responseError}=await supabase.from("paver_pal_connections")
+  const {data:updated,error:responseError}=await supabase.from("paver_pal_connections")
    .update({status:decision,responded_at:new Date().toISOString()})
-   .eq("id",connection.id).eq("status","pending");
+   .eq("id",connection.id).eq("status","pending").select("id").maybeSingle();
   setBusy(false);
   if(responseError){setError(responseError.message);return;}
+  if(!updated){setError("This request was already answered. Refresh your connections.");await loadConnections();return;}
   setNotice(decision==="accepted"?"Connection accepted. You can now message this Paver.":"Connection request declined.");
   await loadConnections();
  }
