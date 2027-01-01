@@ -6,7 +6,7 @@ Pave It Forward is a community marketplace for people who need help, people who 
 
 ## Current preview
 
-Feature preview (public link): https://pave-it-forward1-66pptp2p2-blake-tanners-projects-cd691099.vercel.app
+Latest feature code passes GitHub Actions CI, but the newest Vercel preview is pending: the Vercel deployment API reached its daily free deployment limit. The older preview link is outdated and should not be used to review the newest Paver connection and partner features.
 
 - Marketplace home: /
 - Live opt-in Paver Network: /world
