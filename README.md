@@ -15,6 +15,7 @@ Latest feature code passes GitHub Actions CI, but the newest Vercel preview is p
 - Paver profile: /profile
 - Community partner application: /partner
 - Administrator moderation: /admin
+- Invitation management: /admin/invitations
 
 The feature preview is not the production release. The production branch is intentionally kept separate while payments and final end-to-end testing remain incomplete.
 
