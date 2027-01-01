@@ -175,7 +175,6 @@ export default function UniversityPage(){
    const next=[...(current[courseCode]||new Array(course?.questions.length||4).fill(-1))];next[index]=value;
    return {...current,[courseCode]:next};
   });
-  setResult(null);
  }
 
  async function submitAssessment(){
